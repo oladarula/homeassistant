@@ -1,11 +1,11 @@
 """Haus dashboard, tree layout: start page with area tiles -> one subview per area,
 grouped by room. Writes dash-haus.json."""
 import json, sys
-sys.path.insert(0, "/home/claude/src/ha-tools")
+sys.path.insert(0, "/home/claude/src/homeassistant")
 from rooms import FLOORS
-S = json.load(open("/home/claude/src/ha-tools/ha-states.json"))
+S = json.load(open("/home/claude/src/homeassistant/ha-states.json"))
 BASE = "/dashboard-haus/"
-_ets = json.load(open("/home/claude/src/ha-tools/ets_new.json"))
+_ets = json.load(open("/home/claude/src/homeassistant/ets_new.json"))
 # covers without a status GA of their own (actuator reports only on the group GA)
 NOSTATE = set()  # since 2026-11-27 every shutter channel sends its own status
 PRESETS = [{"type": "climate-preset-modes", "style": "dropdown", "preset_modes": ["comfort", "standby", "economy", "building_protection"]}]
@@ -150,7 +150,7 @@ views.append({"title": "Einrichtung", "path": "einrichtung", "icon": "mdi:cog", 
   sec("KNX", [tile("sensor.knx_interface_connection_established", "Verbunden seit"), tile("sensor.knx_interface_telegrams", "Telegramme")], "mdi:lan"),
 ]})
 cfg = {"title": "Haus", "views": views}
-json.dump(cfg, open("/home/claude/src/ha-tools/dash-haus.json", "w"), ensure_ascii=False, indent=1)
+json.dump(cfg, open("/home/claude/src/homeassistant/dash-haus.json", "w"), ensure_ascii=False, indent=1)
 print("views", len(views), "| per view:", [(v["path"], sum(len(s["cards"]) - 1 for s in v["sections"])) for v in views])
 for v in views[1:4]:
     for s_ in v["sections"][1:3]: print(v["path"], [c.get("name") for c in s_["cards"][1:]])

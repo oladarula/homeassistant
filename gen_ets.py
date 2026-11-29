@@ -1,7 +1,7 @@
 """Generate HA knx.yaml from the ETS project loaded in HA (knx/get_knx_project dump).
 Keeps names of entities that already exist (matched by their command address)."""
 import json, re, collections
-SP = "/home/claude/src/ha-tools/"
+SP = "/home/claude/src/homeassistant/"
 p = json.load(open(SP + "knxproj.json"))["result"]
 GA, CO = p["group_addresses"], p["communication_objects"]
 old = json.load(open(SP + "ents.json"))  # parsed current knx.yaml
