@@ -1,0 +1,600 @@
+# KNX entities, generated 2026-11-27 from the ETS project loaded in the KNX panel
+# ("Tempelstrasse 29", ETS5, 2023-11-25) and checked against bus traffic
+# (scratchpad gen_ets.py). Names of earlier entities kept.
+# - Shutters: a channel reports its position only on its FIRST linked status GA,
+#   which for most windows is the shared group GA -> "<room>" covers have status,
+#   the numbered single covers only commands.
+# - Climate: setpoint = 'Sollwert Komfort' (writable), status = Eberle status byte.
+# - UG Flur has no climate of its own: same sensor/setpoint as Keller (channel B).
+# - Doors, garage up/down, bell, Akzentleuchte, 'Licht Eingang aussen' are UI
+#   entities (KNX panel), not here.
+# - Source: ETS project last modified 2024-12-21 (export of 2026-11-27).
+#   Kueche and Esszimmer share the room temperature 0/1/2 (Taster Kueche) and
+#   the HVAC status GA 7/1/65 (both channels send it); 4/1/76 is not readable.
+# - Shutters: each channel sends its own status since the ETS change of 2026-11-27;
+#   room covers listen passively on all their channels.
+
+light:
+- name: Licht UG Einlieger Flur
+  address: "1/0/60"
+  state_address: "7/0/67"
+- name: Licht UG Einlieger Schrank
+  address: "1/0/64"
+  state_address: "7/0/66"
+- name: Licht UG Einlieger Fenster
+  address: "1/0/65"
+  state_address: "7/0/65"
+- name: Licht UG Einlieger Küche
+  address: "1/0/100"
+  state_address: "7/0/103"
+- name: Licht UG Einlieger Bad Spiegel
+  address: "1/0/121"
+  state_address: "7/0/124"
+- name: Licht UG Einlieger Bad Decke
+  address: "1/0/120"
+  state_address: "7/0/123"
+- name: Licht UG Flur
+  address: "1/0/0"
+  state_address: "7/0/3"
+- name: Licht UG Wirtschaftsraum
+  address: "1/0/20"
+  state_address: "7/0/23"
+- name: Licht UG Technikraum
+  address: "1/0/40"
+  state_address: "7/0/43"
+- name: Licht UG Einlieger Wohnen Decke
+  address: "1/0/61"
+  state_address: "7/0/63"
+  brightness_address: "1/0/63"
+  brightness_state_address: "7/0/64"
+- name: Licht UG Einlieger Essen
+  address: "1/0/80"
+  state_address: "7/0/83"
+  brightness_address: "1/0/82"
+  brightness_state_address: "7/0/84"
+- name: Licht EG WC Decke
+  address: "1/1/40"
+  state_address: "7/1/46"
+- name: Licht EG WC Spiegel
+  address: "1/1/41"
+  state_address: "7/1/47"
+- name: Licht EG Eingang
+  address: "1/1/0"
+  state_address: "7/1/3"
+- name: Licht Aussen Terasse
+  address: "1/4/100"
+  state_address: "7/4/100"
+- name: Licht Aussen Hauseingang
+  address: "1/4/4"
+  state_address: "7/4/4"
+- name: Licht EG Wohnzimmer Sitzen
+  address: "1/1/80"
+  state_address: "7/1/91"
+- name: Licht EG Wohnzimmer Couch
+  address: "1/1/83"
+  state_address: "7/1/85"
+- name: Licht EG Küche Decke
+  address: "1/1/60"
+  state_address: "7/1/63"
+- name: Licht EG Essen Tisch
+  address: "1/1/20"
+  state_address: "7/1/23"
+- name: Licht EG Essen Flur
+  address: "1/1/23"
+  state_address: "7/1/25"
+- name: Licht OG Kinder Bad Decke
+  address: "1/2/120"
+  state_address: "7/2/123"
+- name: Licht OG Kinder Bad Spiegel
+  address: "1/2/121"
+  state_address: "7/2/124"
+- name: Licht OG Flur
+  address: "1/2/0"
+  state_address: "7/2/3"
+- name: Licht OG Flur Wand
+  address: "1/2/1"
+  state_address: "7/2/7"
+- name: Licht OG Eltern Bad Decke
+  address: "1/2/60"
+  state_address: "7/2/63"
+- name: Licht OG Eltern Bad Spiegel
+  address: "1/2/61"
+  state_address: "7/2/64"
+- name: Licht OG Ankleide
+  address: "1/2/40"
+  state_address: "7/2/43"
+  brightness_address: "1/2/42"
+  brightness_state_address: "7/2/44"
+- name: Licht OG Eltern
+  address: "1/2/20"
+  state_address: "7/2/23"
+  brightness_address: "1/2/22"
+  brightness_state_address: "7/2/24"
+- name: Licht OG Ruben
+  address: "1/2/80"
+  state_address: "7/2/83"
+  brightness_address: "1/2/82"
+  brightness_state_address: "7/2/84"
+- name: Licht OG Evelyn
+  address: "1/2/100"
+  state_address: "7/2/103"
+  brightness_address: "1/2/102"
+  brightness_state_address: "7/2/104"
+- name: Licht Garage innen
+  address: "1/3/90"
+  state_address: "7/3/140"
+- name: Licht Aussen Treppe Garage
+  address: "1/4/2"
+  state_address: "7/4/2"
+- name: Licht Aussen Treppe Terasse
+  address: "1/4/3"
+  state_address: "7/4/3"
+- name: Licht Aussen Garage Seite
+  address: "1/4/0"
+  state_address: "7/4/0"
+- name: Licht Aussen Garage Hinten
+  address: "1/4/1"
+  state_address: "7/4/1"
+switch:
+- name: Steckdosen Aussen EG
+  address: "2/1/100"
+  state_address: "7/4/101"
+- name: Steckdosen Aussen OG
+  address: "2/2/140"
+  state_address: "7/2/140"
+- name: Referenzfahrt Einlieger
+  address: "3/0/63"
+- name: Referenzfahrt WC
+  address: "3/1/43"
+- name: Referenzfahrt Küche
+  address: "3/1/63"
+- name: Referenzfahrt Wohnen
+  address: "3/1/83"
+- name: Referenzfahrt Eltern
+  address: "3/2/23"
+- name: Referenzfahrt Ankleide
+  address: "3/2/43"
+- name: Referenzfahrt Bad Eltern
+  address: "3/2/63"
+- name: Referenzfahrt Ruben
+  address: "3/2/83"
+- name: Referenzfahrt Evelyn
+  address: "3/2/103"
+- name: Referenzfahrt Bad Kinder
+  address: "3/2/123"
+- name: Heizung zentral Komfortbetrieb
+  address: "0/3/0"
+- name: Heizung zentral Nachtabsenkung
+  address: "0/3/1"
+- name: Heizung zentral Frostschutz
+  address: "0/3/2"
+button:
+- name: Garagentor stop
+  address: "8/2/2"
+sensor:
+- name: Soll aktiv UG Keller
+  state_address: "7/0/22"
+  type: temperature
+- name: Soll aktiv UG Einlieger Wohnen
+  state_address: "7/0/62"
+  type: temperature
+- name: Soll aktiv UG Bad
+  state_address: "7/0/122"
+  type: temperature
+- name: Soll aktiv EG WC
+  state_address: "7/1/42"
+  type: temperature
+- name: Soll aktiv EG Eingang
+  state_address: "7/1/2"
+  type: temperature
+- name: Soll aktiv EG Essen
+  state_address: "7/1/72"
+  type: temperature
+- name: Soll aktiv EG Küche
+  state_address: "7/1/62"
+  type: temperature
+- name: Soll aktiv EG Wohnen
+  state_address: "7/1/82"
+  type: temperature
+- name: Soll aktiv OG Eltern
+  state_address: "7/2/22"
+  type: temperature
+- name: Soll aktiv OG Flur
+  state_address: "7/2/2"
+  type: temperature
+- name: Soll aktiv OG Elternbad
+  state_address: "7/2/62"
+  type: temperature
+- name: Soll aktiv OG Ruben
+  state_address: "7/2/82"
+  type: temperature
+- name: Soll aktiv OG Evelyn
+  state_address: "7/2/102"
+  type: temperature
+- name: Soll aktiv OG Kinderbad
+  state_address: "7/2/122"
+  type: temperature
+- name: Stellwert UG Keller
+  state_address: "7/0/25"
+  type: percent
+- name: Stellwert UG Flur
+  state_address: "7/0/10"
+  type: percent
+- name: Stellwert UG Wohnen
+  state_address: "7/0/72"
+  type: percent
+- name: Stellwert UG Bad
+  state_address: "7/0/126"
+  type: percent
+- name: Stellwert EG Bad
+  state_address: "7/1/49"
+  type: percent
+- name: Stellwert EG Eingang
+  state_address: "7/1/5"
+  type: percent
+- name: Stellwert EG Essen
+  state_address: "7/1/73"
+  type: percent
+- name: Stellwert EG Wohnen
+  state_address: "7/1/95"
+  type: percent
+- name: Stellwert EG Küche
+  state_address: "7/1/71"
+  type: percent
+- name: Stellwert OG Ankleide
+  state_address: "7/2/48"
+  type: percent
+- name: Stellwert OG Eltern
+  state_address: "7/2/29"
+  type: percent
+- name: Stellwert OG Flur
+  state_address: "7/2/6"
+  type: percent
+- name: Stellwert OG Elternbad
+  state_address: "7/2/69"
+  type: percent
+- name: Stellwert OG Ruben
+  state_address: "7/2/89"
+  type: percent
+- name: Stellwert OG Evelyn
+  state_address: "7/2/109"
+  type: percent
+- name: Stellwert OG Kinderbad
+  state_address: "7/2/129"
+  type: percent
+- name: Temperatur UG Technik FBH ein
+  state_address: "7/0/46"
+  type: temperature
+  device_class: temperature
+- name: Temperatur UG Technik FBH aus
+  state_address: "7/0/47"
+  type: temperature
+  device_class: temperature
+- name: Temperatur UG Technik WWTank ein
+  state_address: "7/0/48"
+  type: temperature
+  device_class: temperature
+- name: Temperatur UG Technik WWTank aus
+  state_address: "7/0/49"
+  type: temperature
+  device_class: temperature
+- name: Temperatur UG Technik WWTank Solar ein
+  state_address: "7/0/50"
+  type: temperature
+  device_class: temperature
+- name: Luftfeuchtigkeit OG Elternbad
+  state_address: "4/2/67"
+  type: humidity
+  device_class: humidity
+- name: Temperatur UG Technikraum
+  state_address: "4/0/40"
+  type: temperature
+cover:
+- name: Rollladen Einlieger
+  move_long_address: "3/0/60"
+  stop_address: "3/0/61"
+  position_address: "3/0/62"
+  position_state_address: ["7/0/74", "7/0/77", "7/0/79"]
+- name: Rollladen Wohnzimmer
+  move_long_address: "3/1/80"
+  stop_address: "3/1/81"
+  position_address: "3/1/82"
+  position_state_address: ["7/1/125", "7/1/126", "7/1/127", "7/1/128", "7/1/129", "7/1/130"]
+- name: Rollladen Küche
+  move_long_address: "3/1/60"
+  stop_address: "3/1/61"
+  position_address: "3/1/62"
+  position_state_address: ["7/1/113", "7/1/114", "7/1/115"]
+- name: Rollladen Eltern
+  move_long_address: "3/2/20"
+  stop_address: "3/2/21"
+  position_address: "3/2/22"
+  position_state_address: ["7/2/154", "7/2/155", "7/2/156", "7/2/157"]
+- name: Rollladen Bad Eltern
+  move_long_address: "3/2/60"
+  stop_address: "3/2/61"
+  position_address: "3/2/62"
+  position_state_address: ["7/2/164", "7/2/165"]
+- name: Rollladen Ruben
+  move_long_address: "3/2/80"
+  stop_address: "3/2/81"
+  position_address: "3/2/82"
+  position_state_address: ["7/2/170", "7/2/171"]
+- name: Rollladen Evelyn
+  move_long_address: "3/2/100"
+  stop_address: "3/2/101"
+  position_address: "3/2/102"
+  position_state_address: ["7/2/176", "7/2/177"]
+- name: Rollladen Einlieger 1
+  move_long_address: "3/0/64"
+  stop_address: "3/0/65"
+  position_address: "3/0/66"
+  position_state_address: "7/0/74"
+- name: Rollladen Einlieger 2
+  move_long_address: "3/0/68"
+  stop_address: "3/0/69"
+  position_address: "3/0/70"
+  position_state_address: "7/0/77"
+- name: Rollladen Einlieger 3
+  move_long_address: "3/0/72"
+  stop_address: "3/0/73"
+  position_address: "3/0/74"
+  position_state_address: "7/0/79"
+- name: Rollladen WC Fenster
+  move_long_address: "3/1/44"
+  stop_address: "3/1/45"
+  position_address: "3/1/46"
+  position_state_address: "7/1/52"
+- name: Rollladen Wohnzimmer Schiebe W
+  move_long_address: "3/1/92"
+  stop_address: "3/1/93"
+  position_address: "3/1/94"
+  position_state_address: "7/1/125"
+- name: Rollladen Küche 1
+  move_long_address: "3/1/64"
+  stop_address: "3/1/65"
+  position_address: "3/1/66"
+  position_state_address: "7/1/113"
+- name: Rollladen Küche 2
+  move_long_address: "3/1/68"
+  stop_address: "3/1/69"
+  position_address: "3/1/70"
+  position_state_address: "7/1/114"
+- name: Rollladen Wohnzimmer Fest W
+  move_long_address: "3/1/104"
+  stop_address: "3/1/105"
+  position_address: "3/1/106"
+  position_state_address: "7/1/126"
+- name: Rollladen WC
+  move_long_address: "3/1/40"
+  stop_address: "3/1/41"
+  position_address: "3/1/42"
+  position_state_address: "7/1/44"
+- name: Rollladen Küche 3
+  move_long_address: "3/1/72"
+  stop_address: "3/1/73"
+  position_address: "3/1/74"
+  position_state_address: "7/1/115"
+- name: Rollladen Wohnzimmer Schiebe S
+  move_long_address: "3/1/84"
+  stop_address: "3/1/85"
+  position_address: "3/1/86"
+  position_state_address: "7/1/127"
+- name: Rollladen Wohnzimmer Tür Garage
+  move_long_address: "3/1/88"
+  stop_address: "3/1/89"
+  position_address: "3/1/90"
+  position_state_address: "7/1/128"
+- name: Rollladen Wohnzimmer Fest Sitz
+  move_long_address: "3/1/96"
+  stop_address: "3/1/97"
+  position_address: "3/1/98"
+  position_state_address: "7/1/129"
+- name: Rollladen Wohnzimmer Fest S
+  move_long_address: "3/1/100"
+  stop_address: "3/1/101"
+  position_address: "3/1/102"
+  position_state_address: "7/1/130"
+- name: Rollladen Eltern 1
+  move_long_address: "3/2/24"
+  stop_address: "3/2/25"
+  position_address: "3/2/26"
+  position_state_address: "7/2/154"
+- name: Rollladen Eltern 2
+  move_long_address: "3/2/28"
+  stop_address: "3/2/29"
+  position_address: "3/2/30"
+  position_state_address: "7/2/155"
+- name: Rollladen Eltern 3
+  move_long_address: "3/2/32"
+  stop_address: "3/2/33"
+  position_address: "3/2/34"
+  position_state_address: "7/2/156"
+- name: Rollladen Eltern 4
+  move_long_address: "3/2/36"
+  stop_address: "3/2/37"
+  position_address: "3/2/38"
+  position_state_address: "7/2/157"
+- name: Rollladen Ankleide
+  move_long_address: "3/2/40"
+  stop_address: "3/2/41"
+  position_address: "3/2/42"
+  position_state_address: "7/2/46"
+- name: Rollladen Bad Eltern 1
+  move_long_address: "3/2/64"
+  stop_address: "3/2/65"
+  position_address: "3/2/66"
+  position_state_address: "7/2/164"
+- name: Rollladen Bad Eltern 2
+  move_long_address: "3/2/68"
+  stop_address: "3/2/69"
+  position_address: "3/2/70"
+  position_state_address: "7/2/165"
+- name: Rollladen Bad Kinder
+  move_long_address: "3/2/120"
+  stop_address: "3/2/121"
+  position_address: "3/2/122"
+  position_state_address: "7/2/126"
+- name: Rollladen Ruben 1
+  move_long_address: "3/2/84"
+  stop_address: "3/2/85"
+  position_address: "3/2/86"
+  position_state_address: "7/2/170"
+- name: Rollladen Ruben 2
+  move_long_address: "3/2/88"
+  stop_address: "3/2/89"
+  position_address: "3/2/90"
+  position_state_address: "7/2/171"
+- name: Rollladen Evelyn 1
+  move_long_address: "3/2/104"
+  stop_address: "3/2/105"
+  position_address: "3/2/106"
+  position_state_address: "7/2/176"
+- name: Rollladen Evelyn 2
+  move_long_address: "3/2/108"
+  stop_address: "3/2/109"
+  position_address: "3/2/110"
+  position_state_address: "7/2/177"
+climate:
+- name: Heizung UG Keller
+  temperature_address: "4/0/20"
+  target_temperature_address: "4/0/21"
+  target_temperature_state_address: "7/0/22"
+  operation_mode_address: "4/0/26"
+  controller_status_state_address: "7/0/24"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: UG Einlieger Wohnen
+  temperature_address: "4/0/60"
+  target_temperature_address: "4/0/61"
+  target_temperature_state_address: "7/0/62"
+  operation_mode_address: "4/0/66"
+  controller_status_state_address: "7/0/71"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung UG Bad
+  temperature_address: "4/0/120"
+  target_temperature_address: "4/0/121"
+  target_temperature_state_address: "7/0/122"
+  operation_mode_address: "4/0/126"
+  controller_status_state_address: "7/0/125"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung EG WC
+  temperature_address: "4/1/40"
+  target_temperature_address: "4/1/41"
+  target_temperature_state_address: "7/1/42"
+  operation_mode_address: "4/1/47"
+  controller_status_state_address: "7/1/48"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung EG Eingang
+  temperature_address: "4/1/0"
+  target_temperature_address: "4/1/1"
+  target_temperature_state_address: "7/1/2"
+  operation_mode_address: "4/1/6"
+  controller_status_state_address: "7/1/4"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung EG Essen
+  temperature_address: "0/1/2"
+  target_temperature_address: "4/1/71"
+  target_temperature_state_address: "7/1/72"
+  operation_mode_address: "4/1/76"
+  controller_status_state_address: "7/1/65"  # shared with Kueche (channels C+F both send it)
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung EG Küche
+  # actuator input 4/1/60 is silent on the bus; Taster Kueche (1.1.30) sends its
+  # room temperature on 0/1/2 (not in the 2023 ETS export)
+  temperature_address: "0/1/2"
+  target_temperature_address: "4/1/61"
+  target_temperature_state_address: "7/1/62"
+  operation_mode_address: "4/1/66"
+  controller_status_state_address: "7/1/65"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung EG Wohnen
+  temperature_address: "4/1/80"
+  target_temperature_address: "4/1/81"
+  target_temperature_state_address: "7/1/82"
+  operation_mode_address: "4/1/86"
+  controller_status_state_address: "7/1/94"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung OG Eltern
+  temperature_address: "4/2/20"
+  target_temperature_address: "4/2/21"
+  target_temperature_state_address: "7/2/22"
+  operation_mode_address: "4/2/26"
+  controller_status_state_address: "7/2/28"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung OG Flur
+  temperature_address: "4/2/0"
+  target_temperature_address: "4/2/1"
+  target_temperature_state_address: "7/2/2"
+  operation_mode_address: "4/2/6"
+  controller_status_state_address: "7/2/5"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung OG Elternbad
+  temperature_address: "4/2/60"
+  target_temperature_address: "4/2/61"
+  target_temperature_state_address: "7/2/62"
+  operation_mode_address: "4/2/66"
+  controller_status_state_address: "7/2/68"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung OG Ruben
+  temperature_address: "4/2/80"
+  target_temperature_address: "4/2/81"
+  target_temperature_state_address: "7/2/82"
+  operation_mode_address: "4/2/86"
+  controller_status_state_address: "7/2/88"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung OG Evelyn
+  temperature_address: "4/2/100"
+  target_temperature_address: "4/2/101"
+  target_temperature_state_address: "7/2/102"
+  operation_mode_address: "4/2/106"
+  controller_status_state_address: "7/2/108"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5
+- name: Heizung OG Kinderbad
+  temperature_address: "4/2/120"
+  target_temperature_address: "4/2/121"
+  target_temperature_state_address: "7/2/122"
+  operation_mode_address: "4/2/126"
+  controller_status_state_address: "7/2/128"
+  operation_modes: [comfort, standby, economy, building_protection]
+  min_temp: 15
+  max_temp: 26
+  temperature_step: 0.5

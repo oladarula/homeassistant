@@ -1,0 +1,10 @@
+# Tasmota config dumps contain Wi-Fi passwords
+tasmota-backup/
+# ETS exports and parsed project (large, house data; re-export from ETS)
+*.knxproj
+knxproj.json
+# live state snapshots, regenerated from /api/states
+ha-states.json
+ents.json
+__pycache__/
+*.bak*

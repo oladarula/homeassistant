@@ -1,0 +1,2926 @@
+{
+ "title": "Haus",
+ "views": [
+  {
+   "title": "Haus",
+   "path": "start",
+   "icon": "mdi:home",
+   "type": "sections",
+   "max_columns": 3,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Schnellzugriff",
+       "icon": "mdi:gesture-tap"
+      },
+      {
+       "type": "tile",
+       "entity": "script.alle_lichter_aus",
+       "name": "Alle Lichter aus",
+       "icon": "mdi:lightbulb-group-off",
+       "color": "red",
+       "hide_state": true,
+       "tap_action": {
+        "action": "perform-action",
+        "perform_action": "script.turn_on",
+        "target": {
+         "entity_id": "script.alle_lichter_aus"
+        }
+       },
+       "icon_tap_action": {
+        "action": "perform-action",
+        "perform_action": "script.turn_on",
+        "target": {
+         "entity_id": "script.alle_lichter_aus"
+        }
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "binary_sensor.garage_offen",
+       "name": "Garage offen"
+      },
+      {
+       "type": "tile",
+       "entity": "switch.haustuer_oeffnen",
+       "name": "Haustür öffnen",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Haustür wirklich öffnen?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Haustür wirklich öffnen?"
+        }
+       },
+       "icon": "mdi:door-open"
+      },
+      {
+       "type": "tile",
+       "entity": "binary_sensor.klingel",
+       "name": "Klingel",
+       "icon": "mdi:bell"
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Bereiche",
+       "icon": "mdi:floor-plan"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.lichter_og",
+       "name": "Obergeschoss",
+       "icon": "mdi:home-floor-2",
+       "vertical": false,
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/og"
+       },
+       "icon_tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/og"
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.lichter_eg",
+       "name": "Erdgeschoss",
+       "icon": "mdi:home-floor-1",
+       "vertical": false,
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/eg"
+       },
+       "icon_tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/eg"
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.lichter_ug",
+       "name": "Untergeschoss",
+       "icon": "mdi:home-floor-negative-1",
+       "vertical": false,
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/ug"
+       },
+       "icon_tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/ug"
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.lichter_aussen",
+       "name": "Außen",
+       "icon": "mdi:home-outline",
+       "vertical": false,
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/aussen"
+       },
+       "icon_tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/aussen"
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.heizung_raume_unter_soll",
+       "name": "Heizung",
+       "icon": "mdi:radiator",
+       "vertical": false,
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/heizung"
+       },
+       "icon_tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/heizung"
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "number.kwl_lufterstufe",
+       "name": "Lüftung (Stufe)",
+       "icon": "mdi:fan",
+       "vertical": false,
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/lueftung"
+       },
+       "icon_tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/lueftung"
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.knx_interface_connection_established",
+       "name": "Einrichtung",
+       "icon": "mdi:cog",
+       "vertical": false,
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/einrichtung"
+       },
+       "icon_tap_action": {
+        "action": "navigate",
+        "navigation_path": "/dashboard-haus/einrichtung"
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Wetter & Energie",
+       "icon": "mdi:weather-partly-cloudy"
+      },
+      {
+       "type": "weather-forecast",
+       "entity": "weather.forecast_home",
+       "forecast_type": "daily",
+       "show_forecast": true,
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soc",
+       "name": "Batterie"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.inverters_power",
+       "name": "PV"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.battery_power",
+       "name": "Batterie Leistung"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.total_power",
+       "name": "Netz"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_aussenluft",
+       "name": "Außentemperatur"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Obergeschoss",
+   "path": "og",
+   "icon": "mdi:home-floor-2",
+   "subview": true,
+   "back_path": "/dashboard-haus/start",
+   "type": "sections",
+   "max_columns": 3,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "tile",
+       "entity": "script.alle_lichter_aus",
+       "name": "Alle Lichter aus",
+       "icon": "mdi:lightbulb-group-off",
+       "color": "red",
+       "hide_state": true,
+       "tap_action": {
+        "action": "perform-action",
+        "perform_action": "script.turn_on",
+        "target": {
+         "entity_id": "script.alle_lichter_aus"
+        }
+       },
+       "icon_tap_action": {
+        "action": "perform-action",
+        "perform_action": "script.turn_on",
+        "target": {
+         "entity_id": "script.alle_lichter_aus"
+        }
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Flur"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_flur",
+       "name": "Licht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_flur_wand",
+       "name": "Wand",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.shelly_akzentleuchte_flur",
+       "name": "Akzentlicht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_og_flur",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_og_flur",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_flur",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Eltern"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_eltern",
+       "name": "Licht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_og_eltern",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_og_eltern",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_eltern",
+       "name": "Alle Rollläden",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_eltern_1",
+       "name": "Rollladen 1",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_eltern_2",
+       "name": "Rollladen 2",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_eltern_3",
+       "name": "Rollladen 3",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_eltern_4",
+       "name": "Rollladen 4",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_eltern",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Ankleide"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_ankleide",
+       "name": "Licht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_og_ankleide",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_ankleide",
+       "name": "Rollladen",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Elternbad"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_eltern_bad_decke",
+       "name": "Decke",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_eltern_bad_spiegel",
+       "name": "Spiegel",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.tasmota_innen_01_tasmota",
+       "name": "Entfeuchter",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_og_elternbad",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_og_elternbad",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.luftfeuchtigkeit_og_elternbad",
+       "name": "Luftfeuchte"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_bad_eltern",
+       "name": "Alle Rollläden",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_bad_eltern_1",
+       "name": "Rollladen 1",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_bad_eltern_2",
+       "name": "Rollladen 2",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_elternbad",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Ruben"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_ruben",
+       "name": "Licht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_og_ruben",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_og_ruben",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_ruben",
+       "name": "Alle Rollläden",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_ruben_1",
+       "name": "Rollladen 1",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_ruben_2",
+       "name": "Rollladen 2",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_ruben",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Evelyn"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_evelyn",
+       "name": "Licht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_og_evelyn",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_og_evelyn",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_evelyn",
+       "name": "Alle Rollläden",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_evelyn_1",
+       "name": "Rollladen 1",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_evelyn_2",
+       "name": "Rollladen 2",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_evelyn",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Kinderbad"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_kinder_bad_decke",
+       "name": "Decke",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_og_kinder_bad_spiegel",
+       "name": "Spiegel",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_og_kinderbad",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_og_kinderbad",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_bad_kinder",
+       "name": "Rollladen",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_kinderbad",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Erdgeschoss",
+   "path": "eg",
+   "icon": "mdi:home-floor-1",
+   "subview": true,
+   "back_path": "/dashboard-haus/start",
+   "type": "sections",
+   "max_columns": 3,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "tile",
+       "entity": "script.alle_lichter_aus",
+       "name": "Alle Lichter aus",
+       "icon": "mdi:lightbulb-group-off",
+       "color": "red",
+       "hide_state": true,
+       "tap_action": {
+        "action": "perform-action",
+        "perform_action": "script.turn_on",
+        "target": {
+         "entity_id": "script.alle_lichter_aus"
+        }
+       },
+       "icon_tap_action": {
+        "action": "perform-action",
+        "perform_action": "script.turn_on",
+        "target": {
+         "entity_id": "script.alle_lichter_aus"
+        }
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Eingang"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_eg_eingang",
+       "name": "Licht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_eg_eingang",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_eg_eingang",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_eingang",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "WC"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_eg_wc_decke",
+       "name": "Decke",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_eg_wc_spiegel",
+       "name": "Spiegel",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_eg_wc",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_eg_bad",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_wc",
+       "name": "Rollladen Tür",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_wc_fenster",
+       "name": "Rollladen Fenster",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_wc",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Küche"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_eg_kuche_decke",
+       "name": "Decke",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_eg_kuche",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_eg_kuche",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_kuche",
+       "name": "Alle Rollläden",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_kuche_1",
+       "name": "Rollladen 1",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_kuche_2",
+       "name": "Rollladen 2",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_kuche_3",
+       "name": "Rollladen 3",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_kuche",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Essen"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_eg_essen_tisch",
+       "name": "Tisch",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_eg_essen_flur",
+       "name": "Flur",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_eg_essen",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_eg_essen",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.zhb_a4c138ff640003aa_temperature",
+       "name": "Temperatur"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.zhb_a4c138ff640003aa_humidity",
+       "name": "Luftfeuchte"
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_essen",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Wohnen"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_eg_wohnzimmer_sitzen",
+       "name": "Sitzen",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_eg_wohnzimmer_couch",
+       "name": "Couch",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_eg_wohnen",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_eg_wohnen",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_wohnzimmer",
+       "name": "Alle Rollläden",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_wohnzimmer_schiebe_s",
+       "name": "Schiebetür Süd",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_wohnzimmer_schiebe_w",
+       "name": "Schiebetür West",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_wohnzimmer_fest_s",
+       "name": "Fenster Süd",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_wohnzimmer_fest_w",
+       "name": "Fenster West",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_wohnzimmer_fest_sitz",
+       "name": "Fenster Sitzecke",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_wohnzimmer_tur_garage",
+       "name": "Tür Garage",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_wohnen",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Untergeschoss",
+   "path": "ug",
+   "icon": "mdi:home-floor-negative-1",
+   "subview": true,
+   "back_path": "/dashboard-haus/start",
+   "type": "sections",
+   "max_columns": 3,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "tile",
+       "entity": "script.alle_lichter_aus",
+       "name": "Alle Lichter aus",
+       "icon": "mdi:lightbulb-group-off",
+       "color": "red",
+       "hide_state": true,
+       "tap_action": {
+        "action": "perform-action",
+        "perform_action": "script.turn_on",
+        "target": {
+         "entity_id": "script.alle_lichter_aus"
+        }
+       },
+       "icon_tap_action": {
+        "action": "perform-action",
+        "perform_action": "script.turn_on",
+        "target": {
+         "entity_id": "script.alle_lichter_aus"
+        }
+       },
+       "hold_action": {
+        "action": "none"
+       }
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Flur"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_flur",
+       "name": "Licht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_ug_flur",
+       "name": "Ventil"
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Keller"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_wirtschaftsraum",
+       "name": "Licht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_ug_keller",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_ug_keller",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_ug_keller",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Technikraum"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_technikraum",
+       "name": "Licht",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.temperatur_ug_technikraum",
+       "name": "Temperatur"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.temperatur_ug_technik_wwtank_ein",
+       "name": "WW-Speicher ein"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.temperatur_ug_technik_wwtank_aus",
+       "name": "WW-Speicher aus"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.temperatur_ug_technik_wwtank_solar_ein",
+       "name": "Solar ein"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.temperatur_ug_technik_fbh_ein",
+       "name": "FBH Vorlauf"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.temperatur_ug_technik_fbh_aus",
+       "name": "FBH Rücklauf"
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Einlieger"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_einlieger_flur",
+       "name": "Flur",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_einlieger_essen",
+       "name": "Essen",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_einlieger_fenster",
+       "name": "Fenster",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_einlieger_schrank",
+       "name": "Schrank",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_einlieger_wohnen_decke",
+       "name": "Wohnen Decke",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_einlieger_kuche",
+       "name": "Küche",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_ug_einlieger_wohnen",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_ug_wohnen",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_einlieger",
+       "name": "Alle Rollläden",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_einlieger_1",
+       "name": "Rollladen 1",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_einlieger_2",
+       "name": "Rollladen 2",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "cover.rollladen_einlieger_3",
+       "name": "Rollladen 3",
+       "features": [
+        {
+         "type": "cover-open-close"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "climate.ug_einlieger_wohnen",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Bad"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_einlieger_bad_decke",
+       "name": "Decke",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_ug_einlieger_bad_spiegel",
+       "name": "Spiegel",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.soll_aktiv_ug_bad",
+       "name": "Soll aktiv"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.stellwert_ug_bad",
+       "name": "Ventil"
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_ug_bad",
+       "name": "Heizung",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Außen",
+   "path": "aussen",
+   "icon": "mdi:home-outline",
+   "subview": true,
+   "back_path": "/dashboard-haus/start",
+   "type": "sections",
+   "max_columns": 3,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Licht"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_aussen_hauseingang",
+       "name": "Hauseingang",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_aussen_terasse",
+       "name": "Terasse",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_aussen_treppe_terasse",
+       "name": "Treppe Terasse",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_aussen_treppe_garage",
+       "name": "Treppe Garage",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_aussen_garage_seite",
+       "name": "Garage Seite",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_aussen_garage_hinten",
+       "name": "Garage Hinten",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.steckdosen_aussen_eg",
+       "name": "Steckdosen EG"
+      },
+      {
+       "type": "tile",
+       "entity": "switch.steckdosen_aussen_og",
+       "name": "Steckdosen OG"
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Garage"
+      },
+      {
+       "type": "tile",
+       "entity": "light.licht_garage_innen",
+       "name": "Licht innen",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "hold_action": {
+        "action": "more-info"
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.garagentor_auf",
+       "name": "Tor auf",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Garagentor öffnen?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Garagentor öffnen?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.garagentor_zu",
+       "name": "Tor zu",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Garagentor schließen?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Garagentor schließen?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "binary_sensor.garage_offen",
+       "name": "Tor offen"
+      },
+      {
+       "type": "tile",
+       "entity": "binary_sensor.garage_geschlossen",
+       "name": "Tor geschlossen"
+      },
+      {
+       "type": "tile",
+       "entity": "binary_sensor.zhb_7cc6b6fffe34ebf7_occupancy",
+       "name": "Anwesenheit"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.zhb_a4c1381c4f94bda3_temperature",
+       "name": "Temperatur"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.zhb_a4c1381c4f94bda3_humidity",
+       "name": "Luftfeuchte"
+      },
+      {
+       "type": "tile",
+       "entity": "button.garagentor_stop",
+       "name": "Tor stop",
+       "tap_action": {
+        "action": "perform-action",
+        "perform_action": "button.press",
+        "target": {
+         "entity_id": "button.garagentor_stop"
+        }
+       },
+       "icon_tap_action": {
+        "action": "perform-action",
+        "perform_action": "button.press",
+        "target": {
+         "entity_id": "button.garagentor_stop"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Heizung",
+   "path": "heizung",
+   "icon": "mdi:radiator",
+   "subview": true,
+   "back_path": "/dashboard-haus/start",
+   "type": "sections",
+   "max_columns": 3,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Obergeschoss",
+       "icon": "mdi:home-floor-2"
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_flur",
+       "name": "Flur",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_eltern",
+       "name": "Eltern",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_elternbad",
+       "name": "Elternbad",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_ruben",
+       "name": "Ruben",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_evelyn",
+       "name": "Evelyn",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_og_kinderbad",
+       "name": "Kinderbad",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Erdgeschoss",
+       "icon": "mdi:home-floor-1"
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_eingang",
+       "name": "Eingang",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_wc",
+       "name": "WC",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_kuche",
+       "name": "Küche",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_essen",
+       "name": "Essen",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_eg_wohnen",
+       "name": "Wohnen",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Untergeschoss",
+       "icon": "mdi:home-floor-negative-1"
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_ug_keller",
+       "name": "Keller",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.ug_einlieger_wohnen",
+       "name": "Einlieger",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      },
+      {
+       "type": "tile",
+       "entity": "climate.heizung_ug_bad",
+       "name": "Bad",
+       "features": [
+        {
+         "type": "target-temperature"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       },
+       "state_content": [
+        "current_temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Warmwasser",
+       "icon": "mdi:water-boiler"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.technikraum_e3_vitocal_262_02_dhw_storage_top_temperature",
+       "name": "Speicher oben"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.technikraum_e3_vitocal_262_02_dhw_storage_temperature",
+       "name": "Speicher Mitte"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.technikraum_e3_vitocal_262_02_dhw_storage_bottom_temperature",
+       "name": "Speicher unten"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.technikraum_e3_vitocal_262_02_compressor_phase",
+       "name": "Verdichter",
+       "icon": "mdi:heat-pump"
+      },
+      {
+       "type": "tile",
+       "entity": "select.technikraum_e3_vitocal_262_02_dhw_operating_mode",
+       "name": "Betriebsart",
+       "features": [
+        {
+         "type": "select-options"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.technikraum_e3_vitocal_262_02_electricity_consumption_today",
+       "name": "Strom heute"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.technikraum_e3_vitocal_262_02_seasonal_performance_factor_domestic_hot_water",
+       "name": "JAZ",
+       "icon": "mdi:speedometer"
+      },
+      {
+       "type": "tile",
+       "entity": "button.technikraum_e3_vitocal_262_02_activate_one_time_charge",
+       "name": "Einmal aufladen",
+       "tap_action": {
+        "action": "perform-action",
+        "perform_action": "button.press",
+        "target": {
+         "entity_id": "button.technikraum_e3_vitocal_262_02_activate_one_time_charge"
+        },
+        "confirmation": {
+         "text": "Warmwasser jetzt einmal aufladen?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "perform-action",
+        "perform_action": "button.press",
+        "target": {
+         "entity_id": "button.technikraum_e3_vitocal_262_02_activate_one_time_charge"
+        },
+        "confirmation": {
+         "text": "Warmwasser jetzt einmal aufladen?"
+        }
+       }
+      },
+      {
+       "type": "history-graph",
+       "hours_to_show": 48,
+       "grid_options": {
+        "columns": 12,
+        "rows": 4
+       },
+       "entities": [
+        {
+         "entity": "sensor.technikraum_e3_vitocal_262_02_dhw_storage_top_temperature",
+         "name": "oben"
+        },
+        {
+         "entity": "sensor.technikraum_e3_vitocal_262_02_dhw_storage_temperature",
+         "name": "Mitte"
+        },
+        {
+         "entity": "sensor.technikraum_e3_vitocal_262_02_dhw_storage_bottom_temperature",
+         "name": "unten"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Verlauf 24 h",
+       "icon": "mdi:chart-line"
+      },
+      {
+       "type": "history-graph",
+       "hours_to_show": 24,
+       "grid_options": {
+        "columns": 12,
+        "rows": 6
+       },
+       "entities": [
+        "sensor.kwl_aussenluft",
+        {
+         "entity": "climate.heizung_og_flur",
+         "name": "OG Flur"
+        },
+        {
+         "entity": "climate.heizung_og_eltern",
+         "name": "OG Eltern"
+        },
+        {
+         "entity": "climate.heizung_og_elternbad",
+         "name": "OG Elternbad"
+        },
+        {
+         "entity": "climate.heizung_og_ruben",
+         "name": "OG Ruben"
+        },
+        {
+         "entity": "climate.heizung_og_evelyn",
+         "name": "OG Evelyn"
+        },
+        {
+         "entity": "climate.heizung_og_kinderbad",
+         "name": "OG Kinderbad"
+        },
+        {
+         "entity": "climate.heizung_eg_eingang",
+         "name": "EG Eingang"
+        },
+        {
+         "entity": "climate.heizung_eg_wc",
+         "name": "EG WC"
+        },
+        {
+         "entity": "climate.heizung_eg_kuche",
+         "name": "EG Küche"
+        },
+        {
+         "entity": "climate.heizung_eg_essen",
+         "name": "EG Essen"
+        },
+        {
+         "entity": "climate.heizung_eg_wohnen",
+         "name": "EG Wohnen"
+        },
+        {
+         "entity": "climate.heizung_ug_keller",
+         "name": "UG Keller"
+        },
+        {
+         "entity": "climate.ug_einlieger_wohnen",
+         "name": "UG Einlieger"
+        },
+        {
+         "entity": "climate.heizung_ug_bad",
+         "name": "UG Bad"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lüftung",
+   "path": "lueftung",
+   "icon": "mdi:fan",
+   "subview": true,
+   "back_path": "/dashboard-haus/start",
+   "type": "sections",
+   "max_columns": 3,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Betrieb",
+       "icon": "mdi:fan"
+      },
+      {
+       "type": "tile",
+       "entity": "select.kwl_betriebsart",
+       "name": "Betriebsart",
+       "features": [
+        {
+         "type": "select-options"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "number.kwl_lufterstufe",
+       "name": "Lüfterstufe",
+       "features": [
+        {
+         "type": "numeric-input",
+         "style": "buttons"
+        }
+       ],
+       "features_position": "inline",
+       "grid_options": {
+        "columns": 12
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_lufterleistung",
+       "name": "Leistung",
+       "icon": "mdi:fan"
+      },
+      {
+       "type": "tile",
+       "entity": "binary_sensor.kwl_bypass",
+       "name": "Bypass"
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Party / Standby",
+       "icon": "mdi:party-popper"
+      },
+      {
+       "type": "tile",
+       "entity": "switch.kwl_partymodus",
+       "name": "Partymodus"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_party_restzeit",
+       "name": "Restzeit"
+      },
+      {
+       "type": "tile",
+       "entity": "switch.kwl_standby",
+       "name": "Standby"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_standby_restzeit",
+       "name": "Restzeit"
+      },
+      {
+       "type": "tile",
+       "entity": "number.kwl_party_stufe",
+       "name": "Party Stufe"
+      },
+      {
+       "type": "tile",
+       "entity": "number.kwl_party_dauer",
+       "name": "Party Dauer"
+      },
+      {
+       "type": "tile",
+       "entity": "number.kwl_standby_stufe",
+       "name": "Standby Stufe"
+      },
+      {
+       "type": "tile",
+       "entity": "number.kwl_standby_dauer",
+       "name": "Standby Dauer"
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Temperaturen",
+       "icon": "mdi:thermometer"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_aussenluft",
+       "name": "Außenluft"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_zuluft",
+       "name": "Zuluft"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_abluft",
+       "name": "Abluft"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_fortluft",
+       "name": "Fortluft"
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Status",
+       "icon": "mdi:information-outline"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_drehzahl_zuluft",
+       "name": "Drehzahl Zuluft"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_drehzahl_abluft",
+       "name": "Drehzahl Abluft"
+      },
+      {
+       "type": "tile",
+       "entity": "binary_sensor.kwl_filterwechsel_fallig",
+       "name": "Filter fällig"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_filterwechsel_in",
+       "name": "Filter in"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_fehler",
+       "name": "Fehler"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.kwl_warnungen",
+       "name": "Warnungen"
+      },
+      {
+       "type": "tile",
+       "entity": "button.kwl_filter_reset",
+       "name": "Filter zurücksetzen",
+       "tap_action": {
+        "action": "perform-action",
+        "perform_action": "button.press",
+        "target": {
+         "entity_id": "button.kwl_filter_reset"
+        },
+        "confirmation": {
+         "text": "Filterwechsel-Zähler zurücksetzen?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "perform-action",
+        "perform_action": "button.press",
+        "target": {
+         "entity_id": "button.kwl_filter_reset"
+        },
+        "confirmation": {
+         "text": "Filterwechsel-Zähler zurücksetzen?"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Einrichtung",
+   "path": "einrichtung",
+   "icon": "mdi:cog",
+   "subview": true,
+   "back_path": "/dashboard-haus/start",
+   "type": "sections",
+   "max_columns": 3,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Automatik",
+       "icon": "mdi:robot"
+      },
+      {
+       "type": "tile",
+       "entity": "input_boolean.schlafmutzen",
+       "name": "Schlafmützen (10 Uhr nicht hoch)"
+      },
+      {
+       "type": "tile",
+       "entity": "input_boolean.beschattung",
+       "name": "Beschattung (Mai–Aug)"
+      },
+      {
+       "type": "tile",
+       "entity": "input_boolean.arbeit_in_der_garage",
+       "name": "Arbeit in der Garage (Tor bleibt offen)"
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Heizung zentral",
+       "icon": "mdi:radiator"
+      },
+      {
+       "type": "tile",
+       "entity": "switch.heizung_zentral_komfortbetrieb",
+       "name": "Komfort",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Alle Räume auf Komfort?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Alle Räume auf Komfort?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.heizung_zentral_nachtabsenkung",
+       "name": "Nachtabsenkung",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Nachtabsenkung für alle Räume?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Nachtabsenkung für alle Räume?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.heizung_zentral_frostschutz",
+       "name": "Frostschutz",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Frostschutz für alle Räume?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Frostschutz für alle Räume?"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Rollläden Referenzfahrt",
+       "icon": "mdi:window-shutter-cog"
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_ankleide",
+       "name": "Ankleide",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Ankleide starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Ankleide starten?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_bad_eltern",
+       "name": "Bad Eltern",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Bad Eltern starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Bad Eltern starten?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_bad_kinder",
+       "name": "Bad Kinder",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Bad Kinder starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Bad Kinder starten?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_einlieger",
+       "name": "Einlieger",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Einlieger starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Einlieger starten?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_eltern",
+       "name": "Eltern",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Eltern starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Eltern starten?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_evelyn",
+       "name": "Evelyn",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Evelyn starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Evelyn starten?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_kuche",
+       "name": "Küche",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Küche starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Küche starten?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_ruben",
+       "name": "Ruben",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Ruben starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Ruben starten?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_wc",
+       "name": "WC",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt WC starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt WC starten?"
+        }
+       }
+      },
+      {
+       "type": "tile",
+       "entity": "switch.referenzfahrt_wohnen",
+       "name": "Wohnen",
+       "tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Wohnen starten?"
+        }
+       },
+       "icon_tap_action": {
+        "action": "toggle",
+        "confirmation": {
+         "text": "Referenzfahrt Wohnen starten?"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "KNX",
+       "icon": "mdi:lan"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.knx_interface_connection_established",
+       "name": "Verbunden seit"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.knx_interface_telegrams",
+       "name": "Telegramme"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+# Helios KWL (easyControls, 10.29.1.112) - read from openHAB's REST API on
+# openhab1, which talks Modbus to the unit. Read-only: control stays in openHAB
+# until HA talks to the Helios itself. One request for all items, every 60 s.
+- resource: http://10.29.100.2:8080/rest/items?fields=name,state
+  scan_interval: 60
+  timeout: 10
+  sensor:
+    - name: "KWL Außenluft"
+      unique_id: openhab_kwl_temp_outide_air
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Temp_Outide_Air') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+    - name: "KWL Zuluft"
+      unique_id: openhab_kwl_temp_supply_air
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Temp_Supply_Air') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+    - name: "KWL Fortluft"
+      unique_id: openhab_kwl_temp_outgoing_air
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Temp_Outgoing_Air') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+    - name: "KWL Abluft"
+      unique_id: openhab_kwl_temp_extract_air
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Temp_Extract_Air') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+    - name: "KWL Lüfterstufe"
+      unique_id: openhab_kwl_stage
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Stage') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      state_class: measurement
+    - name: "KWL Lüfterleistung"
+      unique_id: openhab_kwl_stage_percent
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Stage_Percent') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      unit_of_measurement: "%"
+      state_class: measurement
+    - name: "KWL Drehzahl Zuluft"
+      unique_id: openhab_kwl_supply_air_rpm
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Supply_Air_RPM') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      unit_of_measurement: "rpm"
+      state_class: measurement
+    - name: "KWL Drehzahl Abluft"
+      unique_id: openhab_kwl_extract_air_rpm
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Extract_Air_RPM') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      unit_of_measurement: "rpm"
+      state_class: measurement
+    - name: "KWL Filterwechsel in"
+      unique_id: openhab_kwl_filter_change_remaining
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Filter_Change_Remaining') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      unit_of_measurement: "min"
+      device_class: duration
+    - name: "KWL Fehler"
+      unique_id: openhab_kwl_errors
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Errors') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+    - name: "KWL Warnungen"
+      unique_id: openhab_kwl_warnings
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Warnings') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+    - name: "KWL Party Restzeit"
+      unique_id: openhab_kwl_party_mode_remaining
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Party_Mode_Remaining') | first %}
+        {{ i.state.split(' ')[0] if i and i.state not in ('NULL', 'UNDEF') else None }}
+      unit_of_measurement: "min"
+      device_class: duration
+  binary_sensor:
+    - name: "KWL Partymodus"
+      unique_id: openhab_kwl_party_mode
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Party_Mode') | first %}
+        {{ i.state in ('ON', '1') if i else None }}
+    - name: "KWL Standby"
+      unique_id: openhab_kwl_standby_mode
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Standby_Mode') | first %}
+        {{ i.state in ('ON', '1') if i else None }}
+    - name: "KWL Filterwechsel fällig"
+      unique_id: openhab_kwl_filter_change
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Filter_Change') | first %}
+        {{ i.state in ('ON', '1') if i else None }}
+  # KWL_Manual: 0 = Auto, 1 = Manuell
+    - name: "KWL Handbetrieb"
+      unique_id: openhab_kwl_manual
+      value_template: >-
+        {% set i = value_json | selectattr('name', 'eq', 'KWL_Manual') | first %}
+        {{ i.state == '1' if i else None }}
