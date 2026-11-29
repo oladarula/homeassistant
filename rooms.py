@@ -31,7 +31,7 @@ FLOORS = {
  "aussen": ("Außen", "mdi:home-outline", [
    ("Licht", ["light.licht_aussen_hauseingang", "light.licht_aussen_terasse", "light.licht_aussen_treppe_terasse", "light.licht_aussen_treppe_garage",
               "light.licht_aussen_garage_seite", "light.licht_aussen_garage_hinten", "switch.steckdosen_aussen_eg", "switch.steckdosen_aussen_og"]),
-   ("Garage", ["light.licht_garage_innen", "binary_sensor.garage_offen", "binary_sensor.garage_geschlossen", "switch.garagentor_auf", "switch.garagentor_zu", "button.garagentor_stop", "binary_sensor.zhb_7cc6b6fffe34ebf7_occupancy", "sensor.zhb_a4c1381c4f94bda3_temperature", "sensor.zhb_a4c1381c4f94bda3_humidity"]),
+   ("Garage", ["light.licht_garage_innen", "cover.garagentor", "binary_sensor.garage_offen", "binary_sensor.garage_geschlossen", "switch.garagentor_auf", "switch.garagentor_zu", "button.garagentor_stop", "binary_sensor.zhb_7cc6b6fffe34ebf7_occupancy", "sensor.zhb_a4c1381c4f94bda3_temperature", "sensor.zhb_a4c1381c4f94bda3_humidity"]),
  ]),
 }
 def lights(fk): return [e for _, es in FLOORS[fk][2] for e in es if e.startswith("light.") or e == "switch.shelly_akzentleuchte_flur"]

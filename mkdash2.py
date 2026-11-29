@@ -83,7 +83,7 @@ def order(es):  # lights/switches first, then sensors, covers, climate
 views = []
 # ---- start page -------------------------------------------------------------------
 views.append({"title": "Haus", "path": "start", "icon": "mdi:home", "type": "sections", "max_columns": 3, "sections": [
-  sec("Schnellzugriff", [ALLOFF, tile("binary_sensor.garage_offen", "Garage offen"),
+  sec("Schnellzugriff", [ALLOFF, tile("cover.garagentor", "Garage"),
       tile("switch.haustuer_oeffnen", "Haustür öffnen", icon="mdi:door-open"), tile("binary_sensor.klingel", "Klingel", icon="mdi:bell")], "mdi:gesture-tap"),
   sec("Bereiche", [nav("sensor.lichter_og", "Obergeschoss", "mdi:home-floor-2", "og"), nav("sensor.lichter_eg", "Erdgeschoss", "mdi:home-floor-1", "eg"),
       nav("sensor.lichter_ug", "Untergeschoss", "mdi:home-floor-negative-1", "ug"), nav("sensor.lichter_aussen", "Außen", "mdi:home-outline", "aussen"),
