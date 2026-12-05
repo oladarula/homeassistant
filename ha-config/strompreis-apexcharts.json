@@ -1,0 +1,12 @@
+{"type": "custom:apexcharts-card", "header": {"show": true, "title": "Börsenpreis heute + morgen", "show_states": false},
+ "graph_span": "48h", "span": {"start": "day"}, "now": {"show": true, "label": "Jetzt"},
+ "yaxis": [{"decimals": 0, "apex_config": {"title": {"text": "ct/kWh"}}}],
+ "apex_config": {"chart": {"height": 260}, "legend": {"show": true}, "tooltip": {"x": {"format": "ddd HH:mm"}}},
+ "series": [
+  {"entity": "sensor.strompreis_borse", "name": "Prognose", "type": "line", "curve": "stepline", "stroke_width": 2, "opacity": 0.6,
+   "extend_to": false, "show": {"in_header": false},
+   "data_generator": "return (entity.attributes.prices || []);"},
+  {"entity": "sensor.strompreis_borse", "name": "Verlauf", "type": "line", "curve": "stepline", "stroke_width": 3,
+   "extend_to": "now", "show": {"in_header": false}}
+ ],
+ "grid_options": {"columns": 12, "rows": "auto"}}

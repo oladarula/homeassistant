@@ -92,6 +92,10 @@ views.append({"title": "Haus", "path": "start", "icon": "mdi:home", "type": "sec
   sec("Wetter & Energie", [{"type": "weather-forecast", "entity": "weather.forecast_home", "forecast_type": "daily", "show_forecast": True, "grid_options": {"columns": 12}},
       tile("sensor.soc", "Batterie"), tile("sensor.inverters_power", "PV"), tile("sensor.battery_power", "Batterie Leistung"),
       tile("sensor.total_power", "Netz"), tile("sensor.kwl_aussenluft", "Außentemperatur")], "mdi:weather-partly-cloudy"),
+  # day-ahead market price, sensor from ha-config/packages/strompreis.yaml (2026-12-05)
+  sec("Strompreis", [{"type": "tile", "entity": "sensor.strompreis_borse", "name": "Börsenpreis jetzt", "grid_options": {"columns": 12}},
+      json.load(open("/home/claude/homeassistant/ha-config/strompreis-apexcharts.json")),  # needs /local/apexcharts-card (v2.2.3)
+      {"type": "markdown", "content": open("/home/claude/homeassistant/ha-config/strompreis-markdown.j2").read(), "grid_options": {"columns": 12}}], "mdi:currency-eur"),
 ]})
 # ---- floors -------------------------------------------------------------------------
 for fk, (title, icon, rooms) in FLOORS.items():

@@ -1,0 +1,66 @@
+# Day-ahead market price DE-LU (EPEX Spot via Energy-Charts / Fraunhofer ISE, data: Bundesnetzagentur | SMARD.de, CC BY 4.0)
+# Net wholesale price, no grid fees/taxes/VAT. 15-minute resolution; next day's prices appear ~13:00.
+rest:
+  - resource_template: >-
+      https://api.energy-charts.info/price?bzn=DE-LU&start={{ now().date() }}&end={{ (now() + timedelta(days=2)).date() }}
+    scan_interval: 900
+    timeout: 30
+    sensor:
+      - name: Strompreis Börse Rohdaten
+        unique_id: strompreis_boerse_rohdaten
+        icon: mdi:database-clock
+        value_template: "{{ value_json.price | count }}"
+        json_attributes:
+          - unix_seconds
+          - price
+
+template:
+  - sensor:
+      - name: Strompreis Börse
+        unique_id: strompreis_boerse
+        unit_of_measurement: ct/kWh
+        state_class: measurement
+        icon: mdi:currency-eur
+        state: >
+          {% set r = 'sensor.strompreis_borse_rohdaten' %}
+          {% set ts = state_attr(r, 'unix_seconds') or [] %}
+          {% set p = state_attr(r, 'price') or [] %}
+          {% set n = now().timestamp() %}
+          {% set ns = namespace(v=none) %}
+          {% for i in range(ts | count) if ts[i] <= n and p[i] is number %}{% set ns.v = p[i] %}{% endfor %}
+          {{ (ns.v / 10) | round(2) if ns.v is not none else none }}
+        availability: "{{ state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') is not none }}"
+        attributes:
+          # [[iso start, ct/kWh], ...] for today (+ tomorrow once published), used by the chart
+          prices: >
+            {% set ts = state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [] %}
+            {% set p = state_attr('sensor.strompreis_borse_rohdaten', 'price') or [] %}
+            {% set ns = namespace(l=[]) %}
+            {% for i in range(ts | count) if p[i] is number %}{% set ns.l = ns.l + [[ts[i] * 1000, (p[i] / 10) | round(2)]] %}{% endfor %}
+            {{ ns.l }}
+          heute_min: >
+            {% set ts = state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [] %}
+            {% set p = state_attr('sensor.strompreis_borse_rohdaten', 'price') or [] %}
+            {% set e = (today_at() + timedelta(days=1)).timestamp() %}
+            {% set ns = namespace(l=[]) %}
+            {% for i in range(ts | count) if ts[i] < e and p[i] is number %}{% set ns.l = ns.l + [p[i]] %}{% endfor %}
+            {% set l = ns.l %}
+            {{ (l | min / 10) | round(2) if l else none }}
+          heute_max: >
+            {% set ts = state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [] %}
+            {% set p = state_attr('sensor.strompreis_borse_rohdaten', 'price') or [] %}
+            {% set e = (today_at() + timedelta(days=1)).timestamp() %}
+            {% set ns = namespace(l=[]) %}
+            {% for i in range(ts | count) if ts[i] < e and p[i] is number %}{% set ns.l = ns.l + [p[i]] %}{% endfor %}
+            {% set l = ns.l %}
+            {{ (l | max / 10) | round(2) if l else none }}
+          heute_schnitt: >
+            {% set ts = state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [] %}
+            {% set p = state_attr('sensor.strompreis_borse_rohdaten', 'price') or [] %}
+            {% set e = (today_at() + timedelta(days=1)).timestamp() %}
+            {% set ns = namespace(l=[]) %}
+            {% for i in range(ts | count) if ts[i] < e and p[i] is number %}{% set ns.l = ns.l + [p[i]] %}{% endfor %}
+            {% set l = ns.l %}
+            {{ (l | sum / l | count / 10) | round(2) if l else none }}
+          morgen_verfuegbar: "{{ (state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [0]) | last >= (today_at() + timedelta(days=1)).timestamp() }}"
+          quelle: "Energy-Charts (Fraunhofer ISE), Daten: Bundesnetzagentur | SMARD.de, CC BY 4.0"
