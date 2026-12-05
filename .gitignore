@@ -8,3 +8,6 @@ ha-states.json
 ents.json
 __pycache__/
 *.bak*
+# local secrets
+.env.local
+*.env
