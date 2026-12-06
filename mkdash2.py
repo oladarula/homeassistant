@@ -145,7 +145,9 @@ views.append({"title": "Lüftung", "path": "lueftung", "icon": "mdi:fan", "subvi
 ref = sorted(e for e in S if e.startswith("switch.referenzfahrt_"))
 views.append({"title": "Einrichtung", "path": "einrichtung", "icon": "mdi:cog", "subview": True, "back_path": BASE + "start", "type": "sections", "max_columns": 3, "sections": [
   sec("Automatik", [tile("input_boolean.schlafmutzen", "Schlafmützen (10 Uhr nicht hoch)"), tile("input_boolean.beschattung", "Beschattung (Mai–Aug)"),
-      tile("input_boolean.arbeit_in_der_garage", "Arbeit in der Garage (Tor bleibt offen)")], "mdi:robot"),
+      tile("input_boolean.arbeit_in_der_garage", "Arbeit in der Garage (Tor bleibt offen)"),
+      # UniFi policy "Kinder Nachtsperre", switched 23:00-09:00 by automation kinder_nachtsperre (2026-12-06)
+      {"type": "tile", "entity": "switch.unifi_network_kinder_nachtsperre", "name": "Kinder-Internet gesperrt", "icon": "mdi:web-cancel"}], "mdi:robot"),
   sec("Heizung zentral", [conf("switch.heizung_zentral_komfortbetrieb", "Komfort", "Alle Räume auf Komfort?"),
       conf("switch.heizung_zentral_nachtabsenkung", "Nachtabsenkung", "Nachtabsenkung für alle Räume?"),
       conf("switch.heizung_zentral_frostschutz", "Frostschutz", "Frostschutz für alle Räume?")], "mdi:radiator"),
