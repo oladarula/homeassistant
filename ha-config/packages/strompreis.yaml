@@ -3,7 +3,9 @@
 rest:
   - resource_template: >-
       https://api.energy-charts.info/price?bzn=DE-LU&start={{ now().date() }}&end={{ (now() + timedelta(days=2)).date() }}
-    scan_interval: 900
+    # No regular polling: day-ahead prices are fixed once published (~13:00 for the next day).
+    # Automation 'strompreis_abruf' below triggers a refresh hourly only while data is missing.
+    scan_interval: 604800
     timeout: 30
     sensor:
       - name: Strompreis Börse Rohdaten
@@ -15,6 +17,24 @@ rest:
           - price
 
 template:
+  # Cache: keeps the last successfully fetched data set, so an API outage does not wipe known prices.
+  # Updated only when the REST sensor has valid data; trigger-based, so it is restored after a restart.
+  - trigger:
+      - trigger: state
+        entity_id: sensor.strompreis_borse_rohdaten
+    conditions:
+      - condition: template
+        value_template: "{{ (state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or []) | count > 0 }}"
+    sensor:
+      - name: Strompreis Börse Cache
+        unique_id: strompreis_boerse_cache
+        icon: mdi:database-check
+        state: "{{ state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') | count }}"
+        attributes:
+          unix_seconds: "{{ state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') }}"
+          price: "{{ state_attr('sensor.strompreis_borse_rohdaten', 'price') }}"
+          abgerufen: "{{ now().isoformat() }}"
+
   - sensor:
       - name: Strompreis Börse
         unique_id: strompreis_boerse
@@ -22,45 +42,68 @@ template:
         state_class: measurement
         icon: mdi:currency-eur
         state: >
-          {% set r = 'sensor.strompreis_borse_rohdaten' %}
+          {% set r = 'sensor.strompreis_borse_cache' %}
           {% set ts = state_attr(r, 'unix_seconds') or [] %}
           {% set p = state_attr(r, 'price') or [] %}
           {% set n = now().timestamp() %}
           {% set ns = namespace(v=none) %}
           {% for i in range(ts | count) if ts[i] <= n and p[i] is number %}{% set ns.v = p[i] %}{% endfor %}
           {{ (ns.v / 10) | round(2) if ns.v is not none else none }}
-        availability: "{{ state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') is not none }}"
+        availability: "{{ ((state_attr('sensor.strompreis_borse_cache', 'unix_seconds') or [0]) | last) + 900 > now().timestamp() }}"
         attributes:
           # [[iso start, ct/kWh], ...] for today (+ tomorrow once published), used by the chart
           prices: >
-            {% set ts = state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [] %}
-            {% set p = state_attr('sensor.strompreis_borse_rohdaten', 'price') or [] %}
+            {% set ts = state_attr('sensor.strompreis_borse_cache', 'unix_seconds') or [] %}
+            {% set p = state_attr('sensor.strompreis_borse_cache', 'price') or [] %}
             {% set ns = namespace(l=[]) %}
             {% for i in range(ts | count) if p[i] is number %}{% set ns.l = ns.l + [[ts[i] * 1000, (p[i] / 10) | round(2)]] %}{% endfor %}
             {{ ns.l }}
           heute_min: >
-            {% set ts = state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [] %}
-            {% set p = state_attr('sensor.strompreis_borse_rohdaten', 'price') or [] %}
+            {% set ts = state_attr('sensor.strompreis_borse_cache', 'unix_seconds') or [] %}
+            {% set p = state_attr('sensor.strompreis_borse_cache', 'price') or [] %}
             {% set e = (today_at() + timedelta(days=1)).timestamp() %}
             {% set ns = namespace(l=[]) %}
             {% for i in range(ts | count) if ts[i] < e and p[i] is number %}{% set ns.l = ns.l + [p[i]] %}{% endfor %}
             {% set l = ns.l %}
             {{ (l | min / 10) | round(2) if l else none }}
           heute_max: >
-            {% set ts = state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [] %}
-            {% set p = state_attr('sensor.strompreis_borse_rohdaten', 'price') or [] %}
+            {% set ts = state_attr('sensor.strompreis_borse_cache', 'unix_seconds') or [] %}
+            {% set p = state_attr('sensor.strompreis_borse_cache', 'price') or [] %}
             {% set e = (today_at() + timedelta(days=1)).timestamp() %}
             {% set ns = namespace(l=[]) %}
             {% for i in range(ts | count) if ts[i] < e and p[i] is number %}{% set ns.l = ns.l + [p[i]] %}{% endfor %}
             {% set l = ns.l %}
             {{ (l | max / 10) | round(2) if l else none }}
           heute_schnitt: >
-            {% set ts = state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [] %}
-            {% set p = state_attr('sensor.strompreis_borse_rohdaten', 'price') or [] %}
+            {% set ts = state_attr('sensor.strompreis_borse_cache', 'unix_seconds') or [] %}
+            {% set p = state_attr('sensor.strompreis_borse_cache', 'price') or [] %}
             {% set e = (today_at() + timedelta(days=1)).timestamp() %}
             {% set ns = namespace(l=[]) %}
             {% for i in range(ts | count) if ts[i] < e and p[i] is number %}{% set ns.l = ns.l + [p[i]] %}{% endfor %}
             {% set l = ns.l %}
             {{ (l | sum / l | count / 10) | round(2) if l else none }}
-          morgen_verfuegbar: "{{ (state_attr('sensor.strompreis_borse_rohdaten', 'unix_seconds') or [0]) | last >= (today_at() + timedelta(days=1)).timestamp() }}"
+          morgen_verfuegbar: "{{ (state_attr('sensor.strompreis_borse_cache', 'unix_seconds') or [0]) | last >= (today_at() + timedelta(days=1)).timestamp() }}"
           quelle: "Energy-Charts (Fraunhofer ISE), Daten: Bundesnetzagentur | SMARD.de, CC BY 4.0"
+
+automation:
+  - id: strompreis_abruf
+    alias: Strompreis abrufen
+    description: >-
+      Holt die Day-ahead-Preise (Energy-Charts) stündlich um :05, aber nur, solange Daten fehlen:
+      wenn der Cache die aktuelle Zeit nicht abdeckt, oder ab 13:00, solange die Preise für morgen fehlen.
+      Danach Pause bis zum nächsten Tag 13:00.
+    triggers:
+      - trigger: time_pattern
+        minutes: "5"
+    conditions:
+      - condition: template
+        value_template: >-
+          {% set last = (state_attr('sensor.strompreis_borse_cache', 'unix_seconds') or [0]) | last %}
+          {% set heute = last + 900 > now().timestamp() %}
+          {% set morgen = last >= (today_at() + timedelta(days=1)).timestamp() %}
+          {{ (not heute) or (now().hour >= 13 and not morgen) }}
+    actions:
+      - action: homeassistant.update_entity
+        target:
+          entity_id: sensor.strompreis_borse_rohdaten
+    mode: single
